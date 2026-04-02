@@ -1,20 +1,46 @@
 import { useState } from 'react';
 
 function App() {
-   return(
-  <>
-  <MyComponent name='Ronak Dhakad' age={21}/>
-  </>
- );
+  const [email, setEmail] = useState('');
+  const [password, setPass] = useState('');
+
+  const [data, setData] = useState(null);
+
+  function handleSubmit() {
+    setData({ email, password });
+  }
+
+  return (
+    <>
+      Email:
+      <input
+        type="email"
+        onChange={(event) => setEmail(event.target.value)}
+      />
+      <br />
+
+      Password:
+      <input
+        type="password"
+        onChange={(event) => setPass(event.target.value)}
+      />
+      <br />
+
+      <button onClick={handleSubmit}>Submit</button>
+
+      {data && <ShowData email={data.email} password={data.password} />}
+    </>
+  );
 }
 
-function MyComponent(props){
- var[name,setName]=useState(props.name);
-  var[age,setAge]=useState(props.age);
-  return(<>
-  <p>Welcome User..!</p>
-    Name: {name}<br/>
-    Age: {age}<br/>
-  </>);
+function ShowData(props) {
+  return (
+    <>
+      <h3>Entered Data:</h3>
+      Email: {props.email} <br />
+      Password: {props.password} <br />
+    </>
+  );
 }
+
 export default App;
